@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vrundavan Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-utensils"></i>
+            <span>Vrundavan Restaurant</span>
+        </div>
+        <nav class="navbar">
+            <a href="home" class="active">Home</a>
+            <a href="product">Menu</a>
+            <a href="review">Review</a>
+            <a href="#contact">Contact</a>
+            <a href="feature">Services</a>
+        </nav>
+        <div class="icons">
+            <div class="fas fa-search" id="search-btn"></div>
+            <div class="fas fa-receipt" id="receipt-btn">
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+            <div class="fas fa-user" id="login-btn"></div>
+        </div>
+    </header>
+
+    <!-- Search Bar Overlay -->
+    <div class="search-bar" id="search-bar">
+        <div class="search-container">
+            <div class="search-close" id="search-close">
+                <i class="fas fa-times"></i>
+            </div>
+            <input type="text" id="search-input" placeholder="Search for dishes, cuisines, or categories..." autocomplete="off">
+        </div>
+    </div>
+
+    <!-- Cart/Receipt Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Your Order</h2>
+                <div class="modal-close" id="cart-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items"></div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (5%):</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">
+                        <i class="fas fa-credit-card"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Login/Signup Modal -->
+    <div class="modal-overlay" id="user-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user"></i> Account</h2>
+                <div class="modal-close" id="user-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="user-options">
+                    <button class="option-btn active" id="show-login" onclick="showLogin()">Login</button>
+                    <button class="option-btn" id="show-signup" onclick="showSignup()">Create Account</button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-container active" id="login-form-container">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="login-email">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="form-btn">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="form-container" id="signup-form-container">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signup-name">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="signup-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-phone">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="tel" id="signup-phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="signup-password" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">
+                                <i class="fas fa-lock"></i> Confirm Password
+                            </label>
+                            <input type="password" id="signup-confirm-password" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" required> I agree to Terms & Conditions
+                            </label>
+                        </div>
+                        <button type="submit" class="form-btn">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Home Section -->
+    <section class="home" id="home">
+        <div class="content">
+            <h3>Fresh and<span> organic food </span> is made with love</h3>
+            <p>Welcome to VRUNDAVAN RESTAURANT! We are passionate about all things food, and this website is your go-to destination for culinary inspiration, practical cooking advice, and a vibrant community of fellow food lovers. Whether you're a seasoned chef or just starting your culinary journey, we offer a diverse range of recipes, from quick and easy weeknight meals to more elaborate dishes for special occasions. Explore our collection of articles covering cooking techniques, ingredient spotlights, regional cuisines, and the latest food trends. Join us as we celebrate the joy of cooking and eating, and embark on delicious adventures together, right here at VRUNDAVAN RESTAURANT</p>
+            <a href="#features" class="btn">get started</a>
+        </div>
+    </section>
+
+    
+    <section id="product" class="product">
+    </section>
+
+    <section id="categories" class="categories">
+    </section>
+
+    <section id="review" class="review">
+    </section>
+
+    <section id="blogs" class="blogs">
+    </section>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Our Delicious Food</h1>
+            <p class="page-subtitle">Discover our carefully crafted menu featuring fresh ingredients and authentic flavors that will delight your taste buds</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer" style="display: none;">
+            <input type="text" class="search-input" placeholder="Search for dishes..." id="searchInput">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="category-filter">
+    <!-- Starter Dropdown -->
+    <div class="dropdown" id="starterDropdown">
+        <button class="category-btn active" onclick="toggleStarterDropdown()">
+            Starter <span class="dropdown-arrow">▼</span>
+        </button>
+        <div class="dropdown-content" id="starterDropdownContent">
+            <div class="dropdown-item" onclick="filterCategory('veg-starter')">Veg Starter</div>
+            <div class="dropdown-item" onclick="filterCategory('nonveg-starter')">Non-Veg Starter</div>
+        </div>
+    </div>
+            
+            <!-- Main Course Dropdown -->
+             <div class="dropdown" id="mainCourseDropdown">
+                <button class="category-btn" onclick="toggleDropdown()">
+                    Main Course <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-item" onclick="filterCategory('veg-main')">Veg Main Course</div>
+                    <div class="dropdown-item" onclick="filterCategory('nonveg-main')">Non-Veg Main Course</div>
+                    <div class="dropdown-item" onclick="filterCategory('Roti-main')">Roti</div>
+                    <div class="dropdown-item" onclick="filterCategory('Rice-main')">Rice</div>
+                </div>
+            </div>
+            <button class="category-btn" data-category="Cafe Bites"> Café Bites</button>
+            <button class="category-btn" data-category="desserts">Desserts</button>
+            <button class="category-btn" data-category="beverages">Beverages</button>
+        </div>
+
+
+        <!-- Loading Animation -->
+        <div class="loading" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Loading delicious items...</p>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid">
+
+<!-- VEG STARTERS -->
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/salad2.png" alt="Fresh Garden Salad" />    
+        <div class="badge new">NEW</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Fresh Garden Salad</h3>
+        <p class="product-description">Mixed greens, cherry tomatoes, cucumbers, and our signature dressing</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/cheese.png" alt="Cheese Platter" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cheese Platter</h3>
+        <p class="product-description">Assorted artisanal cheeses with crackers and honey</p>
+        <div class="product-price">₹450</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/corn.png" alt="Crispy Corn Delight" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Crispy Corn Delight</h3>
+        <p class="product-description">Golden fried sweet corn kernels tossed with aromatic spices, crunchy onions, bell peppers, and a hint of garlic — perfectly crispy, flavorful, and addictive. A crowd-favorite starter that's spicy, tangy, and totally irresistible!</p>
+        <div class="product-price">₹150</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/hb.png" alt="Hara Bhara Kebab" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Hara Bhara Kebab</h3>
+        <p class="product-description">A healthy and flavorful vegetarian kebab made with a nutritious mix of spinach, green peas, and potatoes, blended with aromatic spices and shallow-fried to perfection. These vibrant green patties are crispy on the outside and soft inside — a delicious start to any meal!</p>
+        <div class="product-price">₹150</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/cb.png" alt="Cheese Balls" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cheese Balls</h3>
+        <p class="product-description">Crispy on the outside, gooey on the inside! These golden-fried delights are loaded with a cheesy, creamy filling that melts in your mouth. Served hot with tangy dip, our Cheese Balls are the perfect indulgent starter for cheese lovers.</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/mashroom.png" alt="Tandoori Mushroom" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Tandoori Mushroom</h3>
+        <p class="product-description">Juicy button mushrooms marinated in a spiced yogurt blend with smoky tandoori flavors, then grilled to perfection. These succulent, charred mushrooms are a delightful fusion of spice and smokiness — a must-try for tandoori lovers!</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/sp.png" alt="Spring Rolls" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Spring Rolls</h3>
+        <p class="product-description">Crispy, golden rolls stuffed with a savory mix of fresh veggies, herbs, and light seasoning. Served with a sweet chili or tangy soy dip, our Spring Rolls make for the perfect crunchy and flavorful starter!</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/potato.png" alt="Stuffed Potato Skins" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Stuffed Potato Skins</h3>
+        <p class="product-description">Crisp potato shells loaded with a savory filling of spiced mashed potatoes, veggies, and cheese, baked until golden. Topped with herbs and served with a creamy dip, these bites are the perfect balance of crispy, cheesy, and comforting!</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/veg.png" alt="Vegetable Seekh Kebab" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Vegetable Seekh Kebab</h3>
+        <p class="product-description">A flavorful blend of finely chopped vegetables, aromatic spices, and herbs, skewered and grilled to perfection. These smoky, tender kebabs are a wholesome vegetarian delight, served with mint chutney and lemon wedges for a zesty kick!<p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/pc.png" alt="Chilli Paneer (Dry)" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Chilli Paneer (Dry)</h3>
+        <p class="product-description">A popular Indo-Chinese appetizer featuring crispy cubes of paneer tossed in a spicy and tangy sauce with bell peppers, onions, garlic, and green chilies. Bursting with bold flavors, this dry version is perfect for a sizzling start to your meal!<p>
+        <div class="product-price">₹260</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/man.png" alt="Veg Manchurian Balls" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Veg Manchurian Balls</h3>
+        <p class="product-description">Crispy vegetable dumplings made from finely chopped cabbage, carrots, and spices, deep-fried to golden perfection and tossed in a flavorful Indo-Chinese sauce with garlic, soy, and spring onions. A crowd-pleasing appetizer packed with zest and crunch!<p>
+        <div class="product-price">₹260</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card visible" data-category="veg-starter">
+    <div class="product-image">
+        <img src="images/pt.png" alt="Paneer Tikka" />  
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Paneer Tikka</h3>
+        <p class="product-description">Succulent cubes of paneer marinated in a spiced yogurt mixture with aromatic herbs, skewered with bell peppers and onions, then grilled to perfection. This smoky, flavorful Indian classic is a favorite among vegetarians and a must-try starter.!<p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- NON-VEG STARTERS -->
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/crispy.png" alt="Crispy prawns" />  
+        <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Crispy Prawns</h3>
+        <p class="product-description">Succulent prawns coated in a light, seasoned batter and deep-fried until golden and crunchy. Served hot with a side of tangy chili-garlic dip, these crispy prawns offer the perfect balance of crunch and flavor in every bite.</p>
+        <div class="product-price">₹320</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/cl.png" alt="Chicken Lollipop" /> 
+        <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Chicken Lollipop</h3>
+        <p class="product-description">Juicy chicken wings marinated in spicy herbs, shaped like a lollipop, and deep-fried to crispy perfection. Served hot with a tangy schezwan or garlic dip, this Indo-Chinese appetizer is a crowd favorite for its bold flavor and irresistible crunch.</p>
+        <div class="product-price">₹200</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/ff.png" alt="Fish Fingers" /> 
+        <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Fish Fingers</h3>
+        <p class="product-description">Tender strips of boneless fish, seasoned with aromatic spices, coated in crispy golden breadcrumbs, and deep-fried to perfection. Served with tartar sauce or a zesty dip, these crunchy delights are a perfect seafood appetizer for any occasion.</p>
+        <div class="product-price">₹200</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/CW.png" alt="Tandoori Chicken Wings" /> 
+        <div class="badge popular">NEW</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Tandoori Chicken Wings</h3>
+        <p class="product-description">Juicy chicken wings marinated in a rich blend of yogurt, garlic, ginger, and authentic Indian spices, then grilled or baked to smoky perfection. These fiery wings are packed with bold tandoori flavors and served with mint chutney for a zesty finish.</p>
+        <div class="product-price">₹220</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/PK2.png" alt="Prawn Koliwada" /> 
+        <div class="badge popular">NEW</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Prawn Koliwada</h3>
+        <p class="product-description">A classic Mumbai coastal delicacy, Prawn Koliwada features juicy prawns marinated in a bold blend of Indian spices, garlic, and red chili paste, then deep-fried to perfection. With its fiery taste and crispy exterior, it’s a must-try for seafood lovers who enjoy a spicy kick.</p>
+        <div class="product-price">₹220</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/CH.png" alt="Chicken Seekh Kebab" /> 
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Chicken Seekh Kebab</h3>
+        <p class="product-description">Succulent minced chicken infused with aromatic spices, herbs, and grilled on skewers to juicy perfection. These kebabs are tender on the inside with a smoky char outside, offering a delicious burst of flavor in every bite — served best with mint chutney and lemon wedges.</p>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/MK.png" alt="Mutton Shami Kebab" /> 
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Mutton Shami Kebab</h3>
+        <p class="product-description">A royal delicacy made with finely minced mutton, blended with aromatic spices, chana dal, and herbs, then pan-fried to golden perfection. These melt-in-the-mouth kebabs are rich, flavorful, and served hot with onion rings and mint chutney — a perfect start to your feast.</p>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/CS.png" alt="Crispy Fried Chicken Strips" /> 
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Crispy Fried Chicken Strips</h3>
+        <p class="product-description">Tender chicken fillets marinated with herbs and spices, coated in a golden, crunchy breadcrumb crust, and deep-fried to perfection. Served hot with a side of tangy dip, these strips are the ultimate crispy snack for chicken lovers.</p>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/BP.png" alt="Butter Garlic Prawns" /> 
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> Butter Garlic Prawns</h3>
+        <p class="product-description">Succulent prawns sautéed in a rich blend of butter and aromatic garlic, lightly seasoned with herbs and a splash of lemon juice. This flavorful dish melts in your mouth and is perfect as a savory starter or a seafood lover’s delight.</p>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-starter">
+    <div class="product-image">
+        <img src="images/BBQ.png" alt="BBQ Chicken Bites" /> 
+    </div>
+    <div class="product-info">
+        <h3 class="product-title"> BBQ Chicken Bites</h3>
+        <p class="product-description">Juicy chunks of chicken glazed in a smoky, tangy barbecue sauce, grilled to perfection. These bite-sized delights pack bold flavor in every mouthful—ideal for sharing or as a mouthwatering appetizer.</p>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- Non-Veg Main Course -->
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+        <img src="images/butter.png" alt="Butter Chicken" />
+        <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Butter Chicken</h3>
+        <p class="product-description">Tender chicken in rich tomato and cream sauce with basmati rice</p>
+        <div class="product-price">₹220</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/grilled.png" alt="Grilled meat" />
+        <div class="badge special">SPECIAL</div>
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Grilled Meat</h3>
+        <p class="product-description">Marinated Meat with rosemary and garlic, served with vegetables</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/CTM.png" alt="Chicken Tikka Masala" />
+        <div class="badge special">SPECIAL</div>
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Chicken Tikka Masala</h3>
+        <p class="product-description">Tender pieces of chicken marinated in aromatic spices and grilled to perfection, then simmered in a rich, creamy tomato-based gravy infused with Indian herbs and mild spices. A classic North Indian favorite best enjoyed with naan or basmati rice.</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/CCC.png" alt="Chicken Curry" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Chicken Curry</h3>
+        <p class="product-description">A timeless dish made with succulent chicken pieces cooked in a flavorful gravy of onions, tomatoes, garlic, ginger, and a blend of traditional Indian spices. Rich, hearty, and full of depth, this comforting curry pairs perfectly with steamed rice or chapati.</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/MRJ.png" alt="Mutton Rogan Josh" />
+        <div class="badge special">NEW</div>
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Mutton Rogan Josh</h3>
+        <p class="product-description">A classic Kashmiri delicacy made with tender mutton pieces slow-cooked in a rich, aromatic gravy of yogurt, saffron, and a medley of traditional Indian spices. Known for its deep red color and bold flavors, this dish is perfect for those who enjoy a mildly spicy yet flavorful meat curry.</p>
+        <div class="product-price">₹270</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/CHANDI.png" alt="Chicken Handi" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Chicken Handi</h3>
+        <p class="product-description">A flavorful North Indian chicken curry traditionally cooked in a handi (clay pot). This dish features succulent chicken pieces simmered in a creamy, spiced tomato and yogurt-based gravy, infused with ginger, garlic, and aromatic spices. Rich, comforting, and perfect with naan or jeera rice.</p>
+        <div class="product-price">₹270</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/CKORMA.png" alt="Chicken Korma" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Chicken Korma</h3>
+        <p class="product-description">A royal delicacy, Chicken Korma is a rich and creamy Mughlai dish made with tender chicken simmered in a luxurious gravy of yogurt, cream, nuts, and fragrant spices. This mildly spiced curry is smooth, aromatic, and pairs beautifully with naan, paratha, or basmati rice.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/CCH.png" alt="Chicken Chettinad" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Chicken Chettinad</h3>
+        <p class="product-description">A fiery and flavorful South Indian specialty, Chicken Chettinad features succulent chicken pieces cooked in a robust blend of roasted spices, coconut, and curry leaves. Known for its bold, aromatic flavors and rich texture, this dish is a true treat for spice lovers and is best enjoyed with steamed rice or dosa.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/FC.png" alt="Fish Curry (Goan or Bengali style)" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Fish Curry (Goan or Bengali style)</h3>
+        <p class="product-description">A coastal delight, this fish curry is prepared either in Goan style with coconut milk, tangy tamarind, and a hint of kokum, or in Bengali style with mustard seeds, green chilies, and mustard oil. Both versions offer a rich, aromatic, and spicy gravy that perfectly complements steamed rice, delivering a flavorful burst of regional authenticity in every bite.</p>        
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/EC.png" alt="Egg Curry" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Egg Curry</h3>
+        <p class="product-description">A comforting and flavorful dish made with boiled eggs simmered in a rich, spiced onion-tomato gravy. This curry is mildly spiced yet deeply aromatic, perfect when paired with steamed rice, jeera rice, or warm rotis. A hearty option for egg lovers that combines protein with classic Indian flavors.</p>        
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/PCC.png" alt="Prawns Masala" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Prawns Masala</h3>
+        <p class="product-description">Juicy prawns cooked in a robust and aromatic masala gravy made with onions, tomatoes, and a blend of traditional Indian spices. This dish offers a perfect balance of heat and flavor, delivering a coastal-style richness that pairs beautifully with rice, naan, or parathas.</p>        
+        <div class="product-price">₹290</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/MKK.png" alt="Mutton Keema" />
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Mutton Keema</h3>
+        <p class="product-description">Finely minced mutton slow-cooked with onions, tomatoes, green peas, and a fragrant blend of spices. This hearty and flavorful dish is rich in texture and taste, making it a perfect pairing with pav, naan, or steamed rice. A classic comfort food for meat lovers!</p>        
+        <div class="product-price">₹290</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/CDP.png" alt="Chicken Do Pyaza" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Chicken Do Pyaza</h3>
+        <p class="product-description">A rich and aromatic dish where tender chicken pieces are cooked with a double dose of onions—sliced and ground—alongside tomatoes, green chilies, and a medley of traditional Indian spices. The caramelized onions lend a sweet depth to the mildly spiced gravy, making it a flavorful delight best enjoyed with naan or jeera rice</p>        
+        <div class="product-price">₹290</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<div class="product-card" data-category="nonveg-main">
+    <div class="product-image">
+       <img src="images/BCC.png" alt="Bhuna Gosht" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Bhuna Gosht</h3>
+        <p class="product-description">Bhuna Gosht is a classic Indian mutton dish made by slow-cooking tender pieces of meat in a thick, richly spiced onion-tomato gravy. The term "bhuna" refers to the cooking technique where spices are roasted until they release their oils and intensify in flavor. The result is a bold, aromatic dish with deep flavors and a semi-dry consistency, perfect to pair with paratha, naan, or steamed rice.</p>        
+        <div class="product-price">₹290</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+
+<!--rice main coures-->
+<!--VEG RICE MENU-->
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/VBB.png" alt="Veg Biryani" />
+             <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Veg Biryani</h3>
+        <p class="product-description">Fragrant basmati rice cooked with fresh vegetables and aromatic spices, served with raita.</p>
+        <div class="product-price">₹350</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+ </div> 
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/JERA.png" alt="Jeera Rice" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Jeera Rice</h3>
+        <p class="product-description">Steamed basmati rice tempered with cumin seeds and mild spices.</p>
+        <div class="product-price">₹250</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+ </div>
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/VFR.png" alt="Veg Fried Rice" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Veg Fried Rice</h3>
+        <p class="product-description">Indo-Chinese style rice stir-fried with fresh vegetables, garlic, and soy sauce.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+ </div> 
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/PPPP.png" alt="Peas Pulao" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Peas Pulao</h3>
+        <p class="product-description">Basmati rice cooked with green peas and subtle spices, perfect with curry.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div> 
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/TRR.png" alt="Tamarind Rice" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Tamarind Rice</h3>
+        <p class="product-description">South Indian specialty made with tamarind pulp, mustard seeds, and peanuts.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div> 
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/LRR.png" alt="Lemon Rice" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Lemon Rice</h3>
+        <p class="product-description">Zesty and flavorful rice tossed with mustard seeds, curry leaves, and lemon juice.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div> 
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/CRR.png" alt="Curd Rice" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Curd Rice</h3>
+        <p class="product-description">A comforting South Indian dish made with rice, yogurt, and a tempered seasoning.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div> 
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/VPPP.png" alt="Vegetable Pulao" />
+             <!--<div class="badge popular">POPULAR</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Vegetable Pulao</h3>
+        <p class="product-description">A comforting South Indian dish made with rice, yogurt, and a tempered seasoning.</p>
+        <div class="product-price">₹290</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div> 
+
+<!--NON VEG RICE MENU-->
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/NBBB.png" alt="Biryani" />
+            <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Chicken Biryani</h3>
+        <p class="product-description">Aromatic basmati rice with tender chicken and exotic spices</p>
+        <div class="product-price">₹350</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/EBRR.png" alt="Egg Fried Rice" />
+            <div class="badge popular">NEW</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Egg Fried Rice</h3>
+        <p class="product-description">Stir-fried rice with scrambled eggs, vegetables, and Chinese sauces.</p>
+        <div class="product-price">₹300</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/MBBBB.png" alt="Mutton Biryani" />
+            <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Mutton Biryani</h3>
+        <p class="product-description">Rich and flavorful biryani made with marinated mutton and fragrant spices.</p>
+        <div class="product-price">₹380</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/CFRRR.png" alt="Chicken Fried Rice" />
+            <!--<div class="badge popular">NEW</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Chicken Fried Rice</h3>
+        <p class="product-description">Wok-tossed rice with chicken, vegetables, garlic, and soy sauce.</p>
+        <div class="product-price">₹280</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Rice-main">
+    <div class="product-image">
+            <img src="images/PBRRR.png" alt="Prawns Biryani" />
+            <!--<div class="badge popular">NEW</div>-->
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Prawns Biryani</h3>
+        <p class="product-description">Succulent prawns cooked in spiced rice with herbs and a hint of mint.</p>
+        <div class="product-price">₹380</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+<!--ROTI MENU-->
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/tanrrr.png" alt="Tandoori Roti" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Tandoori Roti</h3>
+        <p class="product-description">Traditional whole wheat flatbread cooked in a clay oven (tandoor). Slightly crispy and smoky in flavor.</p>
+        <div class="product-price">₹25</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/tabrr.png" alt="Butter Roti" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Butter Roti</h3>
+        <p class="product-description">Whole wheat tandoori roti brushed with desi ghee or butter for a richer taste.</p>
+        <div class="product-price">₹30</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/plainnan.png" alt="Plain Naan" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Plain Naan</h3>
+        <p class="product-description">Soft, leavened white flour bread cooked in a tandoor, perfect for curries.</p>
+        <div class="product-price">₹40</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/buternan.png" alt="Butter Naan" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Butter Naan</h3>
+        <p class="product-description">Classic naan glazed with melted butter for extra richness.</p>
+        <div class="product-price">₹45</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/garlicnan.png" alt="Garlic Naan" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Garlic Naan</h3>
+        <p class="product-description">Naan topped with fresh garlic and coriander – a flavorful favorite.</p>
+        <div class="product-price">₹50</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main"> 
+    <div class="product-image">
+        <img src="images/lpppp.png" alt="Laccha Paratha" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Laccha Paratha</h3>
+        <p class="product-description">Multi-layered flaky paratha made with ghee for a rich flavor.</p>
+        <div class="product-price">₹45</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main"> 
+    <div class="product-image">
+        <img src="images/plian partaha.png" alt="Plain Paratha" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Plain Paratha</h3>
+        <p class="product-description">Pan-fried Indian flatbread made with whole wheat flour.</p>
+        <div class="product-price">₹35</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/chnan.png" alt="Cheese Naan" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cheese Naan</h3>
+        <p class="product-description">Soft naan stuffed with gooey melted cheese – indulgent and comforting.</p>
+        <div class="product-price">₹90</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/stunan.png" alt="Stuffed Naan" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Stuffed Naan (Aloo/Paneer)</h3>
+        <p class="product-description">Fluffy naan filled with spiced mashed potato or paneer filling.</p>
+        <div class="product-price">₹95</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/misro.png" alt="Missi Roti" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Missi Roti</h3>
+        <p class="product-description">Spiced whole wheat and gram flour roti – nutritious and flavorful.</p>
+        <div class="product-price">₹55</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/romro.png" alt="Roomali Roti" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Roomali Roti</h3>
+        <p class="product-description">Thin and soft roti folded like a handkerchief – perfect for kebabs and curries.</p>
+        <div class="product-price">₹60</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/bpara.png" alt="Butter Paratha" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Butter Paratha</h3>
+        <p class="product-description">Paratha pan-fried with butter, rich and soft.</p>
+        <div class="product-price">₹60</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Roti-main">
+    <div class="product-image">
+        <img src="images/tparaa.png" alt="Tandoori Paratha" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Tandoori Paratha</h3>
+        <p class="product-description">A paratha roasted in the tandoor for a smoky flavor and crispy finish.</p>
+        <div class="product-price">₹70</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- Veg Main Course -->
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/PB.png" alt="Paneer Butter Masala" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Paneer Butter Masala</h3>
+                    <p class="product-description">A rich and creamy North Indian delicacy made with soft paneer cubes simmered in a luscious tomato-based gravy, infused with butter, fresh cream, and aromatic spices. This mildly spiced dish is a favorite among vegetarians and pairs perfectly with naan, roti, or jeera rice. A true classic that brings warmth and indulgence to your plate!</p>
+                    <div class="product-price">₹220</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/pm.png" alt="Paneer Makhani" />
+                     <div class="badge popular">POPULAR</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Paneer Makhani</h3>
+                    <p class="product-description">A luxurious and velvety Mughlai-style dish where soft paneer cubes are simmered in a rich, buttery tomato gravy, delicately spiced with kasuri methi, cardamom, and a touch of cream. Paneer Makhani offers a perfect balance of sweet and savory flavors, making it a beloved vegetarian main course that pairs wonderfully with butter naan or steamed basmati rice.</p>
+                    <div class="product-price">₹220</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/KC.png" alt="Kaju Curry" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Kaju Curry</h3>
+                    <p class="product-description">A rich and creamy North Indian delicacy made with whole cashew nuts simmered in a mildly spiced onion-tomato gravy, infused with aromatic Indian spices. Kaju Curry is a perfect blend of crunch and creaminess, offering a royal taste experience. Best enjoyed with naan, roti, or jeera rice.</p>
+                    <div class="product-price">₹240</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/PP.png" alt=" Palak Paneer" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Palak Paneer</h3>
+                    <p class="product-description">A classic and nutritious North Indian dish made with tender paneer cubes simmered in a smooth, vibrant green spinach gravy, seasoned with garlic, ginger, and a blend of warm spices. Palak Paneer is both healthy and flavorful, perfect when paired with roti, naan, or steamed basmati rice.</p>
+                    <div class="product-price">₹240</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/DM.png" alt=" Dal Makhani" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Dal Makhani</h3>
+                    <p class="product-description">A classic and nutritious North Indian dish made with tender paneer cubes simmered in a smooth, vibrant green spinach gravy, seasoned with garlic, ginger, and a blend of warm spices. Palak Paneer is both healthy and flavorful, perfect when paired with roti, naan, or steamed basmati rice.</p>
+                    <div class="product-price">₹240</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>   
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/VK.png" alt="Veg Kolhapuri" />
+                     <div class="badge popular">POPULAR</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Veg Kolhapuri</h3>
+                    <p class="product-description">A fiery and flavorful Maharashtrian specialty, Veg Kolhapuri is a medley of mixed vegetables cooked in a robust and spicy Kolhapuri masala made with dry coconut, roasted spices, and red chilies. Known for its bold taste and vibrant color, this dish pairs perfectly with butter naan or steamed rice.</p>
+                    <div class="product-price">₹240</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div> 
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/CHOLE.png" alt=" Chole Masala" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Chole Masala</h3>
+                    <p class="product-description">A hearty North Indian favorite, Chole Masala features tender chickpeas simmered in a rich, spiced tomato-onion gravy infused with ginger, garlic, and a blend of aromatic masalas. This wholesome dish is perfect with bhature, puri, or jeera rice, offering a burst of flavor in every bite.</p>
+                    <div class="product-price">₹240</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div> 
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/MP.png" alt=" Matar Paneer" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Matar Paneer</h3>
+                    <p class="product-description">A classic North Indian curry, Matar Paneer combines soft cubes of paneer (cottage cheese) with tender green peas, cooked in a flavorful tomato-onion gravy infused with mild spices and aromatic herbs. Best enjoyed with naan, roti, or rice, it’s a comforting and delicious vegetarian main course.</p>
+                    <div class="product-price">₹240</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>  
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/MVC.png" alt=" Mix Veg Curry" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Mix Veg Curry</h3>
+                    <p class="product-description">A wholesome and colorful medley of seasonal vegetables simmered in a mildly spiced tomato-onion gravy. This hearty curry bursts with flavor and texture, making it a perfect vegetarian delight to pair with naan, chapati, or steamed rice.</p>
+                    <div class="product-price">₹250</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div> 
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/BB.png" alt=" Baingan Bharta" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Baingan Bharta</h3>
+                    <p class="product-description">Smoky-flavored roasted eggplant mashed and cooked with onions, tomatoes, garlic, and traditional Indian spices. This North Indian delicacy offers a rich, earthy taste and is best enjoyed with hot rotis or parathas.</p>
+                    <div class="product-price">₹250</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div> 
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/MC.png" alt=" Malai Kofta" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Malai Kofta</h3>
+                    <p class="product-description">Soft, melt-in-the-mouth cottage cheese and potato dumplings stuffed with dry fruits, served in a rich, creamy tomato and cashew-based gravy. This royal Mughlai dish is perfect for special occasions and pairs wonderfully with naan or jeera rice.</p>
+                    <div class="product-price">₹250</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div> 
+            
+<div class="product-card" data-category="veg-main">
+                <div class="product-image">
+                    <img src="images/SCM.png" alt=" Stuffed Capsicum Masala" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title"> Stuffed Capsicum Masala</h3>
+                    <p class="product-description">Bell peppers stuffed with a spiced mixture of mashed potatoes, paneer, and aromatic Indian herbs, gently sautéed and simmered in a flavorful onion-tomato gravy. This colorful and wholesome dish brings both taste and nutrition to your main course.</p>
+                    <div class="product-price">₹250</div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                            <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>             
+
+<!--cafe Bites-->     
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/mpppp.png" alt="Margherita Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Margherita Pizza</h3>
+            <p class="product-description">Classic pizza with fresh mozzarella, basil, and tomato sauce</p>
+            <div class="product-price">₹320</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/framp.png" alt="Farmhouse Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Farmhouse Pizza</h3>
+            <p class="product-description">Loaded with fresh vegetables like capsicum, onion, tomato, and sweet corn.</p>
+            <div class="product-price">₹330</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/ptppp.png" alt="Paneer Tikka Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Paneer Tikka Pizza</h3>
+            <p class="product-description">Spicy marinated paneer chunks with onion, capsicum, and tangy tikka sauce.</p>
+            <div class="product-price">₹330</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/pappp.png" alt="Pepperoni Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Pepperoni Pizza</h3>
+            <p class="product-description">Traditional pepperoni slices on a cheesy tomato base.</p>
+            <div class="product-price">₹340</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/vspp.png" alt="Veggie Supreme Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Veggie Supreme Pizza</h3>
+            <p class="product-description">A colorful mix of bell peppers, onions, mushrooms, black olives & jalapeños.</p>
+            <div class="product-price">₹340</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/BBQAPP.png" alt="BBQ Chicken Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">BBQ Chicken Pizza</h3>
+            <p class="product-description">Grilled chicken in smoky BBQ sauce with onion & cheese.</p>
+            <div class="product-price">₹340</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/CBPPP.png" alt="Cheese Burst Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Cheese Burst Pizza</h3>
+            <p class="product-description">Triple-layered cheese explosion for true cheese lovers.</p>
+            <div class="product-price">₹350</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/SPICYPPP.png" alt="Spicy Peri Peri Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Spicy Peri Peri Pizza</h3>
+            <p class="product-description">Hot peri peri sauce base topped with spicy veggies & cheese.</p>
+            <div class="product-price">₹350</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">   
+    <div class="product-image">
+        <img src="images/MAXICON.png" alt="Mexican Green Wave Pizza" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Mexican Green Wave Pizza</h3>
+            <p class="product-description">A zingy combo of jalapeños, onions, capsicum, and Mexican herbs.</p>
+            <div class="product-price">₹350</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/pasta.png" alt="Pasta Arrabiata" />
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">Pasta Arrabiata</h3>
+            <p class="product-description">Spicy tomato sauce pasta with fresh basil and parmesan</p>
+            <div class="product-price">₹280</div>
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>   
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/alpp.png" alt="Pasta Alfredo" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Pasta Alfredo</h3>
+        <p class="product-description">Creamy white sauce pasta with herbs and cheese</p>
+        <div class="product-price">₹310</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/mac.png" alt="Mac & Cheese" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Mac & Cheese</h3>
+        <p class="product-description">Classic baked pasta in a rich, creamy cheddar cheese sauce</p>
+        <div class="product-price">₹295</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/pesto.png" alt="Pesto Pasta" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Pesto Pasta</h3>
+        <p class="product-description">Fresh basil pesto pasta with cherry tomatoes and parmesan</p>
+        <div class="product-price">₹320</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/spege.png" alt="Spaghetti Bolognese" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Spaghetti Bolognese</h3>
+        <p class="product-description">Traditional Italian meat sauce served over spaghetti</p>
+        <div class="product-price">₹340</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/veglas.png" alt="Vegetable Lasagna" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Vegetable Lasagna</h3>
+        <p class="product-description">Layers of pasta, rich tomato sauce, seasonal veggies, and melted cheese</p>
+        <div class="product-price">₹350</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/gvssss.png" alt="Grilled Veggie Sandwich" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Grilled Veggie Sandwich</h3>
+        <p class="product-description">Grilled zucchini, bell peppers, and onions with pesto in toasted bread</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/pantiksan.png" alt="Paneer Tikka Sandwich" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Paneer Tikka Sandwich</h3>
+        <p class="product-description">Chunks of spicy paneer with onions and mint chutney in multigrain bread</p>
+        <div class="product-price">₹200</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/veclubsan.png" alt="Classic Veg Club Sandwich" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Classic Veg Club Sandwich</h3>
+        <p class="product-description">Triple-layered sandwich with tomato, cucumber, cheese, and lettuce</p>
+        <div class="product-price">₹190</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/cornchsan.png" alt="Corn & Cheese Sandwich" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Corn & Cheese Sandwich</h3>
+        <p class="product-description">Sweet corn and creamy cheese melted inside toasted bread</p>
+        <div class="product-price">₹170</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/mayosan.png" alt="Spicy Mayo Sandwich" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Spicy Mayo Sandwich</h3>
+        <p class="product-description">Chopped veggies tossed in spicy mayonnaise and stuffed in brown bread</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/chgarsan.png" alt="Cheesy Garlic Sandwich" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cheesy Garlic Sandwich</h3>
+        <p class="product-description">Toasted garlic bread loaded with melted mozzarella and herbs</p>
+        <div class="product-price">₹185</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/vegibur.png" alt="Classic Veg Burger" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Classic Veg Burger</h3>
+        <p class="product-description">Crispy veg patty with lettuce, tomato, and mayo in a toasted bun.</p>
+        <div class="product-price">₹150</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/beanbur.png" alt="Spicy Bean Burger" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Spicy Bean Burger</h3>
+        <p class="product-description">A zesty bean patty topped with jalapeños and spicy chipotle mayo.</p>
+        <div class="product-price">₹170</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/cheburg.png" alt="Cheese Burst Burger" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cheese Burst Burger</h3>
+        <p class="product-description">Loaded with gooey melted cheese, lettuce, tomato, and crispy onions.</p>
+        <div class="product-price">₹190</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/muburg.png" alt="Mushroom Delight Burger" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Mushroom Delight Burger</h3>
+        <p class="product-description">Juicy mushroom patty with creamy sauce and grilled onions.</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/altburg.png" alt="Aloo Tikki Burger" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Aloo Tikki Burger</h3>
+        <p class="product-description">Indian-style spiced potato patty with mint mayo and fresh veggies.</p>
+        <div class="product-price">₹140</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/pantanburg.png" alt="Paneer Tandoori Burger" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Paneer Tandoori Burger</h3>
+        <p class="product-description">Grilled tandoori paneer slices with spicy mayo and fresh greens.</p>
+        <div class="product-price">₹200</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/frenffsid.png" alt="French Fries" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">French Fries</h3>
+        <p class="product-description">Crispy golden fries served with tangy tomato ketchup.</p>
+        <div class="product-price">₹120</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card"data-category="Cafe Bites">
+    <div class = "product-image">
+        <img src="images/potatowed.png" alt="Potato Wedges" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Potato Wedges</h3>
+        <p class="product-description">Thick-cut potato wedges seasoned with herbs and spices.</p>
+        <div class="product-price">₹130</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/oninerrr.png" alt="Onion Rings" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Onion Rings</h3>
+        <p class="product-description">Crispy battered onion rings served with creamy dip.</p>
+        <div class="product-price">₹110</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/garlicbread.png" alt="Garlic Bread" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Garlic Bread</h3>
+        <p class="product-description">Toasted baguette slices with garlic butter and herbs.</p>
+        <div class="product-price">₹90</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/checorbal.png" alt="Cheese Corn Balls" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cheese Corn Balls</h3>
+        <p class="product-description">Crunchy on the outside, cheesy and sweet corn inside.</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="Cafe Bites">
+    <div class="product-image">
+        <img src="images/nachaoo.png" alt="Nachos with Cheese" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Nachos with Cheese</h3>
+        <p class="product-description">Crispy nachos served with warm cheesy dip and salsa.</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+
+ <!-- Desserts -->
+ <div class="product-card" data-category="desserts">
+    <div class="product-image">
+    <img src="images/cholacake.png" alt="Chocolate Lava Cake" />                
+    <div class="badge new">NEW</div>
+    </div>
+    <div class="product-info">
+         <h3 class="product-title">Chocolate Lava Cake</h3>
+        <p class="product-description">Warm chocolate cake with molten center, served with vanilla ice cream</p>
+        <div class="product-price">₹220</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                 <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                 <input type="number" class="quantity-input" value="1" min="1">
+                  <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+             </div>
+             <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+ </div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+    <img src="images/cremebb.png" alt="Crème Brûlée" />                
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Crème Brûlée</h3>
+        <p class="product-description">Classic French dessert with caramelized sugar topping</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+    <img src="images/trisu.png" alt="Tiuramis" />                
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Tiuramis</h3>
+        <p class="product-description">Italian dessert with coffee-soaked ladyfingers and mascarpone</p>
+        <div class="product-price">₹200</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/redcake.png" alt="Red Velvet Pastry" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Red Velvet Pastry</h3>
+        <p class="product-description">Moist red velvet cake with creamy cheese frosting.</p>
+        <div class="product-price">₹120</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/bluecake.png" alt="Blueberry Cheesecake" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Blueberry Cheesecake</h3>
+        <p class="product-description">Rich cheesecake topped with sweet blueberry compote.</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/blackcake.png" alt="Black Forest Slice" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Black Forest Slice</h3>
+        <p class="product-description">Layered chocolate cake with cherries and whipped cream.</p>
+        <div class="product-price">₹130</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/mousecake.png" alt="Biscoff Mousse Cake" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Biscoff Mousse Cake</h3>
+        <p class="product-description">Creamy mousse with layers of Biscoff biscuit and caramel.</p>
+        <div class="product-price">₹170</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/chourus.png" alt="Churros with Chocolate Dip" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Churros with Chocolate Dip</h3>
+        <p class="product-description">Crispy fried dough sticks served with warm chocolate sauce.</p>
+        <div class="product-price">₹140</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/waffle.png" alt="Waffles with Nutella" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Waffles with Nutella</h3>
+        <p class="product-description">Crispy Belgian waffles topped with rich Nutella spread.</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/gulab.png" alt="Gulab Jamun with Rabri" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Gulab Jamun with Rabri</h3>
+        <p class="product-description">Soft deep-fried milk balls soaked in syrup and served with creamy rabri.</p>
+        <div class="product-price">₹130</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/brownie.png" alt="Chocolate Brownie with Ice Cream" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Chocolate Brownie with Ice Cream</h3>
+        <p class="product-description">Warm chocolate brownie served with a scoop of vanilla ice cream.</p>
+        <div class="product-price">₹170</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/cramel.png" alt="Caramel Custard" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Caramel Custard</h3>
+        <p class="product-description">Creamy baked custard topped with smooth caramel sauce.</p>
+        <div class="product-price">₹110</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/moong.png" alt="Moong Dal Halwa" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Moong Dal Halwa</h3>
+        <p class="product-description">Rich, slow-cooked dessert made with moong dal, ghee, and dry fruits.</p>
+        <div class="product-price">₹140</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/sundae.png" alt="Ice Cream Sundae" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Ice Cream Sundae</h3>
+        <p class="product-description">Classic sundae topped with whipped cream, nuts, and chocolate syrup.</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/oreo.png" alt="Oreo Ice Cream Cup" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Oreo Ice Cream Cup</h3>
+        <p class="product-description">Creamy Oreo-flavored ice cream with cookie chunks in a cup.</p>
+        <div class="product-price">₹130</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/icc.png" alt="Gelato" />
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Gelato (Vanilla / Mango / Pistachio)</h3>
+        <p class="product-description">Authentic Italian-style ice cream in your choice of flavor.</p>
+        <div class="product-price">₹180</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="desserts">
+    <div class="product-image">
+        <img src="images/kulkfi.png" alt="Kulfi Faluda" />
+    <div class="badge popular">POPULAR</div>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Kulfi Faluda</h3>
+        <p class="product-description">Traditional Indian ice cream with vermicelli and rose syrup</p>
+        <div class="product-price">₹150</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+     </div>
+</div>
+<!-- Beverages -->
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+    <img src="images/chai.png" alt="Masala Chai" />                
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Masala Chai</h3>
+        <p class="product-description">Traditional Indian spiced tea with milk and aromatic spices</p>
+        <div class="product-price">₹60</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+    <img src="images/orange juice.png" alt="Fresh Orange Juice" />                
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Fresh Orange Juice</h3>
+        <p class="product-description">Freshly squeezed orange juice with no added sugar</p>
+        <div class="product-price">₹80</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+    <img src="images/mango lassi.png" alt="Mango Lassi" />                
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Mango Lassi</h3>
+        <p class="product-description">Creamy yogurt drink blended with fresh mango and cardamom</p>
+        <div class="product-price">₹90</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+    <img src="images/coldc.png" alt="Cold Coffee" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Cold Coffee</h3>
+        <p class="product-description">Chilled coffee with milk, ice cream, and whipped cream</p>
+        <div class="product-price">₹120</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ₹130 -->
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/bananashake.png" alt="Banana Milkshake" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Banana Milkshake</h3>
+        <p class="product-description">Smooth banana shake with ice cream & nuts</p>
+        <div class="product-price">₹130</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/virginm.png" alt="Virgin Mojito" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Virgin Mojito</h3>
+        <p class="product-description">Refreshing mint & lime with soda</p>
+        <div class="product-price">₹130</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ₹140 -->
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/strwb.png" alt="Strawberry Milkshake" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Strawberry Milkshake</h3>
+        <p class="product-description">Fresh strawberry blended with milk & ice cream</p>
+        <div class="product-price">₹140</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/fruite.png" alt="Fruit Punch" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Fruit Punch</h3>
+        <p class="product-description">Blend of tropical fruits & sparkling soda</p>
+        <div class="product-price">₹140</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ₹150 -->
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/chocosh.png" alt="Chocolate Milkshake" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Chocolate Milkshake</h3>
+        <p class="product-description">Rich chocolate shake topped with choco chips & cream</p>
+        <div class="product-price">₹150</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/blue.png" alt="Blue Lagoon" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Blue Lagoon</h3>
+        <p class="product-description">Lemon soda with blue curacao syrup</p>
+        <div class="product-price">₹150</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ₹160 -->
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/oreosh.png" alt="Oreo Milkshake" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Oreo Milkshake</h3>
+        <p class="product-description">Creamy blend of Oreos, milk, and ice cream</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/mangosws.png" alt="Mango Smoothie" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Mango Smoothie</h3>
+        <p class="product-description">Creamy mango delight blended with yogurt</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/pinapplesws.png" alt="Pineapple Smoothie" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Pineapple Smoothie</h3>
+        <p class="product-description">Tropical pineapple blended with yogurt</p>
+        <div class="product-price">₹160</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ₹170 -->
+<div class="product-card" data-category="beverages">
+    <div class="product-image">
+        <img src="images/berrysws.png" alt="Berry Smoothie" />               
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Berry Smoothie</h3>
+        <p class="product-description">Mixed berries blended with yogurt & honey</p>
+        <div class="product-price">₹170</div>
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+</main>
+
+<div class="reviews-header">
+        <h1>Customer Reviews</h1>
+        <p>"What Our Guests Are Saying"</p>
+    </div>
+
+    <div class="container">
+        <!-- Overall Statistics -->
+        <div class="overall-stats">
+            <div class="rating-summary">
+                <div class="rating-number">4.8</div>
+                <div class="stars">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <p>Based on 1,247 reviews</p>
+            </div>
+
+            <div class="rating-breakdown">
+                <h4 style="margin-bottom: 15px;">Rating Breakdown</h4>
+                <div class="rating-bar">
+                    <span>5★</span>
+                    <div class="bar-container">
+                        <div class="bar-fill" style="width: 75%"></div>
+                    </div>
+                    <span>75%</span>
+                </div>
+                <div class="rating-bar">
+                    <span>4★</span>
+                    <div class="bar-container">
+                        <div class="bar-fill" style="width: 18%"></div>
+                    </div>
+                    <span>18%</span>
+                </div>
+                <div class="rating-bar">
+                    <span>3★</span>
+                    <div class="bar-container">
+                        <div class="bar-fill" style="width: 5%"></div>
+                    </div>
+                    <span>5%</span>
+                </div>
+                <div class="rating-bar">
+                    <span>2★</span>
+                    <div class="bar-container">
+                        <div class="bar-fill" style="width: 1%"></div>
+                    </div>
+                    <span>1%</span>
+                </div>
+                <div class="rating-bar">
+                    <span>1★</span>
+                    <div class="bar-container">
+                        <div class="bar-fill" style="width: 1%"></div>
+                    </div>
+                    <span>1%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform Links Section - Moved here -->
+        <div class="platform-links">
+            <h4 style="width: 100%; margin-bottom: 15px;">Find us on:</h4>
+            <a href="#" class="platform-btn">Google Reviews</a>
+            <a href="#" class="platform-btn">Yelp</a>
+            <a href="#" class="platform-btn">TripAdvisor</a>
+            <a href="#" class="platform-btn">OpenTable</a>
+        </div>
+
+        <!-- Submit Review Form -->
+        <div class="submit-review">
+            <h3>Share Your Experience</h3>
+            <form class="review-form" id="reviewForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reviewer-name">Your Name</label>
+                        <input type="text" id="reviewer-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewer-email">Email (optional)</label>
+                        <input type="email" id="reviewer-email" name="email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="rating-input">
+                        <div class="rating-stars" id="ratingStars">
+                            <span class="rating-star" data-rating="1">★</span>
+                            <span class="rating-star" data-rating="2">★</span>
+                            <span class="rating-star" data-rating="3">★</span>
+                            <span class="rating-star" data-rating="4">★</span>
+                            <span class="rating-star" data-rating="5">★</span>
+                        </div>
+                        <span id="ratingText">Click to rate</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="review-text">Your Review</label>
+                    <textarea id="review-text" name="review" placeholder="Tell us about your dining experience..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Review</button>
+            </form>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="rating-filter">Filter by Rating</label>
+                    <select id="rating-filter">
+                        <option value="all">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-filter">Sort by</label>
+                    <select id="sort-filter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Rated</option>
+                        <option value="lowest">Lowest Rated</option>
+                        <option value="helpful">Most Helpful</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="search-reviews">Search Reviews</label>
+                    <input type="text" id="search-reviews" class="search-box" placeholder="Search reviews...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Grid -->
+        <div class="reviews-grid" id="reviewsGrid">
+            <!-- Featured Review -->
+            <div class="review-card featured">
+                <div class="featured-badge">Featured</div>
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">JT</div>
+                        <div class="reviewer-details">
+                            <h4>Janhavi Thorat</h4>
+                            <div class="date">2 weeks ago</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p class="review-text">Absolutely phenomenal experience! The ambiance was perfect for our anniversary dinner, and the service was impeccable. Our server was knowledgeable about wine pairings and made excellent recommendations. The Mutton Rogan Josh was the best I've ever had - creamy, perfectly seasoned, and the  incredibly fresh.</p>
+                    <div class="review-photos">
+                        <img src="images/food dish mutton.png" alt="Food photo" class="review-photo">
+                        <img src="images/resturant ambiance mutton.png" alt="Restaurant interior" class="review-photo">
+                    </div>
+                </div>
+                <div class="management-reply">
+                    <h5>Response from Management:</h5>
+                    <p>Thank you so much, janhavi! We're delighted that you had such a wonderful anniversary celebration with us. We'll be sure to pass along your kind words to our chef and service team.</p>
+                </div>
+                <div class="review-actions">
+                    <button class="helpful-btn">👍 Helpful (24)</button>
+                    <span class="platform-badge">Google</span>
+                </div>
+            </div>
+
+            <!-- Regular Reviews -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">VP</div>
+                        <div class="reviewer-details">
+                            <h4>Vaishnavi Pansare</h4>
+                            <div class="date">1 week ago</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p class="review-text">Great atmosphere and excellent food quality. The pasta was cooked to perfection and the dessert was heavenly. Staff was very attentive without being intrusive. Will definitely be back!</p>
+                    <div class="review-photos">
+                        <img src="images/pesto.png" alt="Pasta dish" class="review-photo">
+                    </div>
+                </div>
+                <div class="review-actions">
+                    <button class="helpful-btn">👍 Helpful (8)</button>
+                    <span class="platform-badge">Yelp</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">KP</div>
+                        <div class="reviewer-details">
+                            <h4>Kunal Pile</h4>
+                            <div class="date">3 days ago</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star empty">★</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p class="review-text">Really enjoyed our dinner here. The steak was cooked exactly as requested and the sides were delicious. Only minor complaint was that it took a while to get seated despite having a reservation, but overall a great experience.</p>
+                </div>
+                <div class="review-actions">
+                    <button class="helpful-btn">👍 Helpful (3)</button>
+                    <span class="platform-badge">TripAdvisor</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">MS</div>
+                        <div class="reviewer-details">
+                            <h4>Mohammad Shaikh</h4>
+                            <div class="date">5 days ago</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p class="review-text">Outstanding service and incredible food! The chef's special was amazing and our server made great recommendations. Perfect place for a business dinner - quiet enough to have conversation but with great energy.</p>
+                    <div class="review-photos">
+                        <img src="images/butter.png" alt="Butter Chicken" class="review-photo">
+                        <img src="images/blue.png" alt="Beverages" class="review-photo">
+                    </div>
+                </div>
+                <div class="management-reply">
+                    <h5>Response from Management:</h5>
+                    <p>We're so glad you enjoyed your business dinner with us, Robert! Thank you for choosing Bella Vista for your important meeting.</p>
+                </div>
+                <div class="review-actions">
+                    <button class="helpful-btn">👍 Helpful (12)</button>
+                    <span class="platform-badge">OpenTable</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-more">
+            <button class="load-more-btn" id="loadMoreBtn">Load More Reviews</button>
+        </div>
+    </div>
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in touch with us for reservations and inquiries</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>123 Restaurant Street, Pimpri<br>Maharashtra, India</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 98765 43210<br>+91 87654 32109</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@vrundavan.com<br>reservations@vrundavan.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Mon-Thu: 5:00 PM - 10:00 PM<br>Fri-Sun: 12:00 PM - 11:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+       <section id="features" class="features">
+    <div class="container">
+        <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">We provide the best dining experience with quality service</p>
+        <div class="services-grid">
+
+            <!-- Existing  Services -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Get your delicious meals delivered in 30 minutes or less. We prioritize speed without compromising quality.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Home Delivery</h3>
+                <p>Enjoy restaurant-quality food from the comfort of your home. We deliver fresh meals right to your doorstep.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <h3>Easy to Order</h3>
+                <p>Simple and user-friendly ordering system. Place your order in just a few clicks through our website or app.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Quality Ingredients</h3>
+                <p>We use only the freshest and highest-quality ingredients to prepare every dish with love and care.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Top Rated</h3>
+                <p>Thousands of satisfied customers have rated our food and service with 5 stars across multiple platforms.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Have a question or issue? Our support team is available around the clock to help you anytime.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+    <!--<script src="js/interactive-features.js"></script>-->
+</body>
+</html>
